@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import { writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, writeFile } from 'node:fs/promises'
 import { github } from './server/github.ts'
 import { localReplays } from './server/localReplays.ts'
 import { buildRush, buildPlayer } from './server/portable.ts'
@@ -40,8 +40,15 @@ export default defineConfig({
         server.middlewares.use(github)
       },
       async writeBundle(options) {
-        if (options.dir) await writeFile(options.dir + '/rush-player.txt', await buildRush())
-        if (options.dir) await writeFile(options.dir + '/challenge-player.txt', await buildPlayer())
+        if (!options.dir) return
+        const dir = options.dir
+        await writeFile(dir + '/rush-player.txt', await buildRush())
+        await writeFile(dir + '/challenge-player.txt', await buildPlayer())
+        // Static Pages has no app router to serve a trailing slash bookmark.
+        if (this.environment.config.mode === 'pages') {
+          await mkdir(dir + '/classic', { recursive: true })
+          await copyFile(dir + '/classic.html', dir + '/classic/index.html')
+        }
       },
     },
   ],

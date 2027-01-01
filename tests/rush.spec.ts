@@ -2,12 +2,44 @@ import { test, expect, type Page } from '@playwright/test'
 import { existsSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { demoCalendar } from '../src/calendar.ts'
+import { packChallenge } from '../src/challenge.ts'
 test.use({
   launchOptions: {
     executablePath: existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined,
     args: ['--enable-unsafe-swiftshader'],
   },
 })
+test('Classic bookmarks and invitations keep the correct game and vehicle', async ({ page }) => {
+  await page.goto('/classic/')
+  await expect(page.locator('#sub')).toHaveAttribute('aria-pressed', 'true')
+  await page.goto('/?mode=boat')
+  await expect(page.locator('#boat')).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('#rush').click()
+  await expect(page.locator('#launch')).toBeVisible()
+
+  // Older invitations only change the fragment if Rush is already open.
+  const calendar = demoCalendar()
+  const boat = packChallenge({ calendar, score: 4321, vehicle: 'boat' })
+  await page.goto('/#challenge=' + boat)
+  await expect(page.locator('#reef')).toContainText('Speedboat')
+  await page.locator('#decline').click()
+  await page.reload()
+  await expect(page.locator('#boat')).toHaveAttribute('aria-pressed', 'true')
+
+  await page.locator('#challenges').click()
+  const join = page.locator('#invite')
+  await join.fill('https://example.org/elsewhere/#practice')
+  await join.press('Enter')
+  await expect(page.locator('#heading')).toHaveText('Demo ghost')
+  await page.locator('#exit').click()
+  await page.locator('#challenge').click()
+  const sub = packChallenge({ calendar, score: 1234, vehicle: 'sub' })
+  await join.fill('https://example.org/#challenge=' + sub)
+  await join.press('Enter')
+  await expect(page.locator('#reef')).toContainText('Submarine')
+  await expect(page.locator('#sub')).toHaveAttribute('aria-pressed', 'true')
+})
+
 async function clock(page: Page) {
   await page.addInitScript(() => {
     let time = 0

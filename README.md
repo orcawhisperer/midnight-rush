@@ -1,6 +1,12 @@
 # Midnight Rush · Git Dive
 
-[Race your GitHub year](https://orcawhisperer.github.io/midnight-rush/) in a 3D speedboat. Enter a GitHub handle or profile URL, inspect the calendar and choose **Start race**. **Play demo** uses a fictional year. **Challenges** includes a demo ghost you can watch or race right away. The game needs WebGL 2 and a modern browser with compression streams.
+| Play online | Course |
+| --- | --- |
+| [Midnight Rush](https://orcawhisperer.github.io/midnight-rush/) | Race through 2026 in a 3D speedboat and chase a ghost. |
+| [Git Dive Classic · Speedboat](https://orcawhisperer.github.io/midnight-rush/classic.html?mode=boat) | Race across the most recent 365 days and jump the crests. |
+| [Git Dive Classic · Submarine](https://orcawhisperer.github.io/midnight-rush/classic.html) | Dive through the most recent 365 days and battle the Kraken. |
+
+Enter a GitHub handle or profile URL in Midnight Rush, inspect the calendar and choose **Start race**. **Play demo** uses a fictional year. **Challenges** includes a [demo ghost](https://orcawhisperer.github.io/midnight-rush/#practice) you can watch or race right away. Midnight Rush needs WebGL 2 and a modern browser with compression streams.
 
 [![A speedboat lines up for a jump through the contribution calendar](public/midnight-rush.jpg)](https://orcawhisperer.github.io/midnight-rush/)
 
@@ -41,9 +47,9 @@ The simulation runs at 120 steps per second and consumes one recorded input byte
 
 ## Git Dive Classic
 
-[Classic speedboat](https://orcawhisperer.github.io/midnight-rush/classic.html?mode=boat) and [submarine](https://orcawhisperer.github.io/midnight-rush/classic.html) use the most recent 365 days. Earlier challenge links still open here. The following controls, scoring and calendar details apply to Classic.
+Open [Classic speedboat](https://orcawhisperer.github.io/midnight-rush/classic.html?mode=boat) or [submarine](https://orcawhisperer.github.io/midnight-rush/classic.html) directly. You can switch vehicles from the Classic menu and select **Midnight Rush 3D** to return. Both online games accept challenge links for either game under **Challenges**. Older Classic invitations still open the right vehicle.
 
-![Git Dive title screen](docs/git-dive.png)
+[![Git Dive title screen](docs/git-dive.png)](https://orcawhisperer.github.io/midnight-rush/classic.html)
 
 [Watch 19 seconds of gameplay with the music and effects](docs/gameplay.mp4)
 
@@ -59,7 +65,7 @@ Each link includes a readable snapshot of the handle, 365 dates and counts, acti
 
 ## Speedboat
 
-![Speedboat challenge](docs/speedboat.png)
+[![Speedboat challenge](docs/speedboat.png)](https://orcawhisperer.github.io/midnight-rush/classic.html?mode=boat)
 
 Steer with A/D, left/right or touch. The boat accelerates automatically. Chain gold rings to build a multiplier up to 4×. Use **Shift** to jump over red buoys or launch off a white crest. **Space** activates a 2.5-second boost that smashes through buoys. Rings and quiet days recharge the boost. Pause with P or Esc to inspect your year.
 
@@ -74,7 +80,7 @@ npm ci
 npm start
 ```
 
-Open [Midnight Rush](http://127.0.0.1:5173/) or [Git Dive Classic](http://127.0.0.1:5173/classic.html) or the local address printed by Vite. Choose **Play demo** for a fictional year, or enter a username, @handle or GitHub profile URL and choose **Start Dive** or **Start Race**. Audio starts with your run. The speaker button remembers your mute preference.
+Open the local address printed by Vite. The default paths are `/` for Midnight Rush, `/classic.html` for the submarine and `/classic.html?mode=boat` for the Classic speedboat. Choose **Play demo** for a fictional year or enter a GitHub username, @handle or profile URL. Audio starts with your run. The speaker button remembers your mute preference.
 
 ## Submarine
 
@@ -121,4 +127,4 @@ The [original site](https://git-dive-arcade.autumnalfly4096.chatgpt.site/) provi
 
 The 3D game uses [Three.js](public/credits/three.txt), [Barlow](public/credits/barlow.txt) and [Barlow Condensed](public/credits/barlow-condensed.txt). The [racing instrumental](rush/anthem.mp3) was created for Midnight Rush with Sound.
 
-[git.gp](https://github.com/handotdev/git-gp) sparked the idea of turning a personal contribution calendar into a playable world. Git Dive has its own code, mechanics and art. [Art notes](ART.md) contain the production prompts. The original instrumental [Rip Current](public/audio/rip-current.mp3) was generated for this game with Sound. The game synthesizes effects using Web Audio. Local fonts are [Jersey 10](public/credits/jersey-10.txt) and [Space Grotesk](public/credits/space-grotesk.txt). The GitHub mark comes from [Octicons](public/credits/octicons.txt). QR codes use [node-qrcode](public/credits/qrcode.txt).
+Thanks to [Han Wang (@handotdev)](https://github.com/handotdev) for [git.gp](https://github.com/handotdev/git-gp), which inspired the idea of turning a personal contribution calendar into a playable world. Git Dive has its own code, mechanics and art. [Art notes](ART.md) contain the production prompts. The original instrumental [Rip Current](public/audio/rip-current.mp3) was generated for this game with Sound. The game synthesizes effects using Web Audio. Local fonts are [Jersey 10](public/credits/jersey-10.txt) and [Space Grotesk](public/credits/space-grotesk.txt). The GitHub mark comes from [Octicons](public/credits/octicons.txt). QR codes use [node-qrcode](public/credits/qrcode.txt).

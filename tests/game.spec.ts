@@ -169,6 +169,8 @@ test('race a profile, share a score and play the exact challenge on another devi
   await expect(page.locator('#heading')).toHaveText('Finish line!')
   await press(page, 'share-result')
   const link = await page.locator('#link-text').inputValue()
+  expect(new URL(link).pathname).toMatch(/\/classic\.html$/)
+  expect(new URL(link).searchParams.get('mode')).toBe('boat')
   const data = challengeFromText(link)!
   expect(data.calendar).toEqual(calendar)
   expect(data.vehicle).toBe('boat')

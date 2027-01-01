@@ -1,18 +1,14 @@
 import { prefix } from './replay.js'
-import { api, base, pages } from '../src/hosting.ts'
+import { api, base, pages, shareBase } from '../src/hosting.ts'
+import { codePattern, rushInvite, shortHash } from '../src/invitations.ts'
 
 const ids = new Map()
 const writing = new Map()
-const pattern = /^[A-Za-z0-9_-]{12}$/
-export const shortPath = /^\/r\/([A-Za-z0-9_-]{12})\/?$/
-export const shortHash = /^#r=([A-Za-z0-9_-]{12})$/
 const offline = location.protocol === 'file:'
 export class LinkError extends Error {}
 
 export function fullLink(token) {
-  const local = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname)
-  const origin = (local ? import.meta.env.VITE_CHALLENGE_ORIGIN : null) || location.origin
-  return (origin === 'null' ? '' : new URL(origin).origin + base) + prefix + token
+  return shareBase + prefix + token
 }
 export function knownLink(token) {
   if (offline) return fullLink(token)
@@ -42,7 +38,7 @@ async function publish(token) {
     })
     if (!res.ok) throw Error()
     const { id } = await res.json()
-    if (typeof id !== 'string' || !pattern.test(id)) throw Error()
+    if (typeof id !== 'string' || !codePattern.test(id)) throw Error()
     ids.set(token, id)
     return knownLink(token)
   } catch {
@@ -54,10 +50,7 @@ async function publish(token) {
 export async function resolveLink(input) {
   const link = input.trim()
   if (link.includes(prefix) || link.startsWith('1.')) return link
-  const url = new URL(link, location.href)
-  const id = pattern.test(link)
-    ? link
-    : (shortHash.exec(url.hash)?.[1] ?? shortPath.exec(url.pathname)?.[1])
+  const id = shortHash.exec(rushInvite(link) ?? '')?.[1]
   if (!id) throw Error('Invalid link')
   if (offline) throw new LinkError('Open the short link in your browser while online.')
   let res

@@ -2,6 +2,7 @@ import QRCode from 'qrcode'
 import { challengePrefix, formatPoints, type Challenge } from './challenge.ts'
 import { icon } from './icons.ts'
 import { savePlayer } from './portable.ts'
+import { local, shareBase } from './hosting.ts'
 
 export function reefName(c: Challenge['calendar']) {
   return c.demo ? 'Demo reef' : '@' + c.name
@@ -17,23 +18,17 @@ export function dates(c: Challenge['calendar']) {
   return format.format(new Date(c.days[0].date)) + ' – ' + format.format(new Date(c.days.at(-1)!.date))
 }
 
-export function shareURL(token: string) {
-  const here = new URL(location.href)
-  const file = here.protocol === 'file:'
-  const local = file || ['127.0.0.1', 'localhost', '[::1]', '0.0.0.0'].includes(here.hostname)
-  const publicOrigin = import.meta.env.VITE_CHALLENGE_ORIGIN
-  const url = local && publicOrigin ? new URL(publicOrigin) : here
-  url.search = ''
-  url.hash = challengePrefix + token
-  const offline = file && url === here
-  return { url: offline ? url.hash : url.href, local: url === here && local, offline }
+export function shareURL(token: string, vehicle: Challenge['vehicle']) {
+  const menu = vehicle === 'boat' ? 'classic.html?mode=boat' : 'classic.html'
+  const url = (shareBase ? shareBase + menu : '') + challengePrefix + token
+  return { url, local: local && !import.meta.env.VITE_CHALLENGE_ORIGIN, offline: !shareBase }
 }
 
 // Only user actions may open a share destination. Fall back to a selected
 // read-only URL if a browser or permission setting blocks clipboard writing.
 export function shareControls(challenge: Challenge, token: string) {
   const { score, calendar } = challenge
-  const { url, local, offline } = shareURL(token)
+  const { url, local, offline } = shareURL(token, challenge.vehicle)
   const mode = challenge.vehicle === 'boat' ? 'speedboat race' : 'dive'
   const text =
     'I scored ' +

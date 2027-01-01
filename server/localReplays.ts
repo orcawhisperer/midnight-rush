@@ -29,6 +29,8 @@ const local: ReplayStore = {
 export async function localReplays(req: IncomingMessage, res: ServerResponse, next: () => void) {
   const url = new URL(req.url ?? '/', 'http://localhost')
   if (racePath.test(url.pathname)) req.url = '/index.html'
+  if (url.pathname === '/classic' || url.pathname === '/classic/')
+    req.url = '/classic.html' + url.search
   if (!url.pathname.startsWith('/api/replays')) return next()
   const init: RequestInit & { duplex: 'half' } = {
     method: req.method,

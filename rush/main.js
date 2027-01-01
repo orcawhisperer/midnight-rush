@@ -60,7 +60,8 @@ import { username } from '../src/calendar.ts'
 import { paintIcons } from '../src/icons.ts'
 import { pack, openReplay, prefix } from './replay.js'
 import { fastest, recent, saveFinish } from './best.js'
-import { LinkError, resolveLink, shortPath, shortHash } from './links.js'
+import { LinkError, resolveLink } from './links.js'
+import { shortPath, shortHash } from '../src/invitations.ts'
 import { api, base } from '../src/hosting.ts'
 import { $, profile, fmt, modal, calendarView, summary, storage, sharing } from './views.js'
 
@@ -174,7 +175,7 @@ function challenge() {
   $('exit').onclick = () => menu()
   $('join-form').onsubmit = (e) => {
     e.preventDefault()
-    const link = $('invite').value
+    const link = $('invite').value.trim()
     if (link.includes('#challenge=') && !offline)
       location.href =
         base + 'classic.html#challenge=' + encodeURIComponent(link.split('#challenge=').at(-1))

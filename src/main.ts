@@ -1,4 +1,5 @@
-import { api } from './hosting.ts'
+import { api, base, shareBase } from './hosting.ts'
+import { rushInvite } from './invitations.ts'
 import './style.css'
 import { bundledToken } from './portable.ts'
 import {
@@ -45,6 +46,11 @@ const reduced = matchMedia('(prefers-reduced-motion:reduce)')
 const touch = matchMedia('(pointer:coarse)')
 drawTitle($('title'))
 paintIcons()
+if (bundledToken) {
+  const rush = $<HTMLAnchorElement>('rush')
+  if (shareBase) rush.href = shareBase
+  else rush.hidden = true
+}
 
 function resize() {
   canvas.width = canvas.clientWidth
@@ -82,14 +88,17 @@ function choose(kind: Vehicle) {
   $('dash').title = boat ? 'Jump (Shift)' : 'Dash (Shift)'
   if (!request) loading(false)
 }
-function selectVehicle(kind: Vehicle) {
-  sound.unlock()
-  sound.play('tap')
+function syncVehicle(kind: Vehicle) {
   const url = new URL(location.href)
   if (kind === 'boat') url.searchParams.set('mode', 'boat')
   else url.searchParams.delete('mode')
-  if (!bundledToken) history.replaceState(null, '', url)
+  if (!bundledToken && url.href !== location.href) history.replaceState(null, '', url)
   choose(kind)
+}
+function selectVehicle(kind: Vehicle) {
+  sound.unlock()
+  sound.play('tap')
+  syncVehicle(kind)
 }
 $('boat').onclick = () => selectVehicle('boat')
 $('sub').onclick = () => selectVehicle('sub')
@@ -763,7 +772,7 @@ function showChallenges() {
     ${available ? '<button class="text-button" id="saved-score">Share a saved score</button>' : ''}
     <form id="join-form">
       <label for="invite">Have a challenge link?</label>
-      <div><input id="invite" placeholder="Paste link" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="2400" required><button>Join</button></div>
+      <div><input id="invite" placeholder="Paste link or code" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="5600" required><button>Join</button></div>
       <p id="join-error" role="alert"></p>
     </form>
   `,
@@ -777,8 +786,14 @@ function showChallenges() {
   if (available) $('saved-score').onclick = () => showLog(true)
   $('join-form').onsubmit = (e) => {
     e.preventDefault()
-    const challenge = challengeFromText($<HTMLInputElement>('invite').value)
+    const value = $<HTMLInputElement>('invite').value
+    const challenge = challengeFromText(value)
     if (!challenge) {
+      const race = rushInvite(value)
+      if (race && !bundledToken) {
+        location.assign(base + race)
+        return
+      }
       $('join-error').textContent = 'That link is incomplete or unsupported.'
       return
     }
@@ -799,7 +814,7 @@ $('cancel-setup').onclick = () => setMode('solo')
 
 function offer(challenge: Challenge) {
   const { calendar, score } = challenge
-  choose(challenge.vehicle)
+  syncVehicle(challenge.vehicle)
   openPanel(
     'offer',
     'You’ve been challenged!',
@@ -834,6 +849,10 @@ function offer(challenge: Challenge) {
 }
 
 function readInvite() {
+  if (!bundledToken && location.hash && rushInvite(location.hash)) {
+    location.replace(base + location.hash)
+    return
+  }
   if (!location.hash.startsWith(challengePrefix)) {
     if (currentPanel === 'offer' || target !== null) home()
     return

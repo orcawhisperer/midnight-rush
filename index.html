@@ -9,8 +9,19 @@
       content="Turn your 2026 GitHub calendar into a 3D speedboat race. Pull off tricks, chase your friend's ghost and celebrate midnight."
     />
     <script>
-      if (location.hash.startsWith('#challenge=') && location.protocol !== 'file:')
-        location.replace('/midnight-rush/classic.html' + location.hash)
+      // Classic originally lived at the root. Route its old bookmarks before
+      // WebGL starts and when a link only changes the current tab's fragment.
+      function routeClassic() {
+        const mode = new URLSearchParams(location.search).get('mode')
+        const oldMenu = !location.hash && ['boat', 'sub'].includes(mode) &&
+          !location.pathname.includes('/r/')
+        if (oldMenu || location.hash.startsWith('#challenge='))
+          location.replace('/midnight-rush/classic.html' + location.search + location.hash)
+      }
+      if (location.protocol !== 'file:') {
+        routeClassic()
+        window.addEventListener('hashchange', routeClassic)
+      }
     </script>
     <title>Midnight Rush • Git Dive</title>
     <meta property="og:title" content="Midnight Rush · Race your GitHub year" />
@@ -24,8 +35,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/midnight-rush/assets/index-CqE9j2xr.js"></script>
-    <link rel="modulepreload" crossorigin href="/midnight-rush/assets/browser-kYoKnbvL.js">
+    <script type="module" crossorigin src="/midnight-rush/assets/index-ybmpBPyE.js"></script>
+    <link rel="modulepreload" crossorigin href="/midnight-rush/assets/browser-7WoVzj8e.js">
     <link rel="stylesheet" crossorigin href="/midnight-rush/assets/index-CEAdPklh.css">
   </head>
   <body>

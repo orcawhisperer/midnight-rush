@@ -235,8 +235,10 @@ function showCourse(course, data = null, source = 'profile', best = null) {
   const again = () => showCourse(course, data, source)
   modal(
     title,
-    target +
+    '<div class="course-data">' +
       summary(course) +
+      '</div><div class="course-choices">' +
+      target +
       '<p class="note">' +
       (course.calendar.demo
         ? 'Fictional demo calendar. '
@@ -254,7 +256,8 @@ function showCourse(course, data = null, source = 'profile', best = null) {
         ? 'Drag to steer · Tap Nitro to boost · Tap Flip or Roll at ramps'
         : 'Steer with A/D or drag · Space for nitro · W / S for tricks') +
       '</p>' +
-      exit,
+      exit +
+      '</div>',
     label,
   )
   calendarView(course)
@@ -346,9 +349,12 @@ function pause() {
     $('stunts').hidden = true
     modal(
       'Race paused',
-      summary(run.course, run.cell.i) +
+      '<div class="course-data">' +
+        summary(run.course, run.cell.i) +
+        '</div><div class="course-choices">' +
         actions(button('resume', 'Resume', true), button('restart', 'Restart')) +
-        exit,
+        exit +
+        '</div>',
       profile(run.course) + ' / ' + run.course.id,
     )
     calendarView(run.course)

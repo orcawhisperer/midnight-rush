@@ -712,6 +712,74 @@ li b {
   #panel {
     padding: 15px;
   }
+  dialog:has(.course-data) {
+    width: min(94vw, 850px);
+  }
+  #panel:has(.course-data) {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    column-gap: 20px;
+    padding: 12px 18px;
+    align-items: center;
+    grid-template-rows: auto auto 1fr;
+  }
+  #panel:has(.course-data) h2 {
+    margin: 3px 0;
+    font-size: 30px;
+  }
+  #panel .course-choices {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    border-left: 1px solid #665583;
+    padding-left: 16px;
+  }
+  #panel .course-choices .actions {
+    margin: 9px auto 0;
+    gap: 6px;
+  }
+  #panel .course-choices button {
+    font-size: 18px;
+    padding: 6px 12px;
+    min-height: 44px;
+  }
+  #panel .course-choices .primary {
+    width: 100%;
+    font-size: 21px;
+  }
+  #panel .course-choices #exit {
+    margin: 4px auto 0;
+    font-size: 14px;
+  }
+  #panel .course-choices .hero-score {
+    font-size: 34px;
+  }
+  #panel .course-choices p,
+  #panel .course-data .note {
+    margin: 5px 0;
+    line-height: 1.22;
+  }
+  #panel .course-choices:has(#watch) .note:last-of-type {
+    display: none;
+  }
+  .course-data .stats {
+    padding: 4px 0;
+    margin: 6px 0;
+  }
+  .course-data .stats b {
+    font-size: 24px;
+  }
+  .course-data,
+  .course-choices {
+    min-width: 0;
+  }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  #panel .course-choices .hero-score + p {
+    font-size: 14px;
+  }
+  #panel .course-choices:has(#watch) .note {
+    display: none;
+  }
 }
 #loading {
   position: absolute;

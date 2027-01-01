@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+playwright-report/
+test-results/
+.site/
+.env*.local
+.env
+.env.*
+.openai/
+
+# Local experiments and personal playthroughs
+/midnight/
+/docs/launch/
+/docs/current-world/
+/docs/finish-review/
+/docs/git-world/
+/docs/Midnight-Rush*

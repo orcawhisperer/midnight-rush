@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0e0729" />
+    <meta
+      name="description"
+      content="Turn your 2026 GitHub calendar into a 3D speedboat race. Pull off tricks, chase your friend's ghost and celebrate midnight."
+    />
+    <script>
+      if (location.hash.startsWith('#challenge=') && location.protocol !== 'file:')
+        location.replace('%BASE_URL%classic.html' + location.hash)
+    </script>
+    <title>Midnight Rush • Git Dive</title>
+    <meta property="og:title" content="Midnight Rush · Race your GitHub year" />
+    <meta
+      property="og:description"
+      content="Turn 365 days into a speedboat course. Chase your fastest ghost or challenge a friend to beat your score."
+    />
+    <meta
+      property="og:image"
+      content="https://orcawhisperer.github.io/midnight-rush/midnight-rush.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <canvas id="view" aria-label="3D speedboat race"></canvas>
+      <canvas id="hud" aria-hidden="true"></canvas>
+      <section id="launch" aria-label="Midnight Rush">
+        <header>
+          <a id="classic" href="%BASE_URL%classic.html"
+            ><span data-icon="boat"></span>Git Dive <small>Classic</small></a
+          >
+          <button id="log" title="Race log"><span data-icon="trophy"></span>Race log</button>
+        </header>
+        <div id="identity">
+          <span class="edition">New Year's Eve &nbsp; / &nbsp; 2026</span>
+          <h1>Midnight <em>Rush</em></h1>
+        </div>
+        <div id="choices">
+          <p class="tag">Race through your GitHub year</p>
+          <form id="profile">
+            <label
+              ><span data-icon="github"></span
+              ><input
+                id="user"
+                type="text"
+                maxlength="100"
+                placeholder="GitHub username"
+                autocapitalize="none"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="GitHub username"
+            /></label>
+            <button id="start" class="primary">Race my year</button>
+          </form>
+          <p id="feedback" role="alert" hidden></p>
+          <nav>
+            <button id="demo"><span data-icon="gamepad"></span>Play demo</button>
+            <button id="challenge"><span data-icon="challenge"></span>Challenges</button>
+            <button id="help"><span data-icon="help"></span>How to play</button>
+          </nav>
+        </div>
+      </section>
+      <div id="toolbar">
+        <button id="sound" aria-label="Mute sound" title="Sound (M)">
+          <svg viewBox="0 0 24 24">
+            <path d="M1 9H6L12 4V20L6 15H1Z" />
+            <path
+              id="waves"
+              d="M15 8 Q19 12 15 16 M18 4 Q26 12 18 20"
+              stroke="currentColor"
+              stroke-width="2.5"
+              fill="none"
+            />
+            <path
+              id="silence"
+              d="M15 9L22 16M15 16L22 9"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+          </svg>
+        </button>
+        <button id="pause" aria-label="Pause" title="Pause (P)" hidden>
+          <svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z" /></svg>
+        </button>
+      </div>
+      <div id="loading" hidden>Starting engines…</div>
+      <div id="victory" hidden>
+        <div class="new-year">Happy New Year!<strong>2027</strong></div>
+        <div class="victory-actions">
+          <div><output id="points"></output><small id="race-time"></small></div>
+          <button
+            id="share-result"
+            title="Save the replay online and share this race"
+            class="primary"
+          >
+            <span data-icon="share"></span><span id="share-label">Share race</span>
+          </button>
+        </div>
+        <button id="home" aria-label="Main menu" title="Main menu">
+          <span data-icon="close"></span>
+        </button>
+        <div id="ambient" hidden>
+          <button id="retry" aria-label="Race again" title="Race again">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .7 6" />
+            </svg>
+          </button>
+          <button id="motion" aria-label="Pause background"></button>
+          <button id="finish-sound" aria-label="Mute sound"></button>
+        </div>
+      </div>
+      <dialog id="modal" aria-labelledby="heading"><div id="panel"></div></dialog>
+      <button id="nitro" aria-label="Nitro" hidden></button>
+      <div id="stunts" role="group" aria-label="Ramp tricks" hidden>
+        <button id="flip"><span class="desktop">W</span> Flip</button>
+        <button id="roll"><span class="desktop">S</span> Roll</button>
+      </div>
+      <p id="error" role="alert" hidden>
+        This race needs WebGL 2. Open it in a browser with hardware acceleration, or
+        <a href="%BASE_URL%classic.html">play Git Dive Classic</a>.
+      </p>
+    </main>
+    <script type="module" src="/rush/main.js"></script>
+  </body>
+</html>
